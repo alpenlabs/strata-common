@@ -2233,7 +2233,7 @@ dependencies = [
  "p3-mds",
  "p3-poseidon2",
  "p3-symmetric",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rustc_version",
  "serde",
 ]
@@ -2249,7 +2249,7 @@ dependencies = [
  "p3-field",
  "p3-poseidon2",
  "p3-symmetric",
- "rand 0.8.7",
+ "rand 0.8.8",
  "serde",
 ]
 
@@ -2304,7 +2304,7 @@ dependencies = [
  "num-bigint 0.4.8",
  "num-traits",
  "p3-util",
- "rand 0.8.7",
+ "rand 0.8.8",
  "serde",
 ]
 
@@ -2350,7 +2350,7 @@ dependencies = [
  "p3-mds",
  "p3-poseidon2",
  "p3-symmetric",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rustc_version",
  "serde",
 ]
@@ -2365,7 +2365,7 @@ dependencies = [
  "p3-field",
  "p3-maybe-rayon",
  "p3-util",
- "rand 0.8.7",
+ "rand 0.8.8",
  "serde",
  "tracing",
 ]
@@ -2391,7 +2391,7 @@ dependencies = [
  "p3-matrix",
  "p3-symmetric",
  "p3-util",
- "rand 0.8.7",
+ "rand 0.8.8",
 ]
 
 [[package]]
@@ -2421,7 +2421,7 @@ dependencies = [
  "p3-field",
  "p3-mds",
  "p3-symmetric",
- "rand 0.8.7",
+ "rand 0.8.8",
  "serde",
 ]
 
@@ -2772,9 +2772,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.8.7"
+version = "0.8.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22f6172bdec972074665ed81ed53b71da00bfc44b65a753cfde883ec4c702a1a"
+checksum = "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c"
 dependencies = [
  "libc",
  "rand_chacha 0.3.1",
@@ -2797,6 +2797,7 @@ version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
 dependencies = [
+ "chacha20",
  "getrandom 0.4.3",
  "rand_core 0.10.1",
 ]
@@ -3048,7 +3049,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f5e99bff0393163bb25029a6af25d3d8d202ba5b5438a74d1bd8789f5c822970"
 dependencies = [
  "proptest",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rand 0.9.5",
  "ruint-macro",
  "serde_core",
@@ -3282,7 +3283,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9465315bc9d4566e1724f0fffcbcc446268cb522e60f9a27bcded6b19c108113"
 dependencies = [
  "bitcoin_hashes",
- "rand 0.8.7",
+ "rand 0.8.8",
  "secp256k1-sys",
  "serde",
 ]
@@ -3573,7 +3574,7 @@ checksum = "560d83adf499648907e2e43ae7664e5e14a517ceacd92093de666cedfc707bcb"
 dependencies = [
  "derive-where",
  "itertools 0.14.0",
- "rand 0.8.7",
+ "rand 0.8.8",
  "serde",
  "slop-algebra",
  "slop-alloc",
@@ -3675,7 +3676,7 @@ checksum = "907a32e9c263514f22513d8a0952fcac7310c18942a21bfc6b679a2618a79517"
 dependencies = [
  "itertools 0.14.0",
  "num_cpus",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rayon",
  "serde",
  "slop-algebra",
@@ -3763,7 +3764,7 @@ checksum = "26b96ef6b3813fb17440166555c317af72b29b11722b9421f01911d3c0a220d5"
 dependencies = [
  "derive-where",
  "num_cpus",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rayon",
  "serde",
  "slop-algebra",
@@ -3845,7 +3846,7 @@ dependencies = [
  "arrayvec",
  "derive-where",
  "itertools 0.14.0",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rayon",
  "serde",
  "slop-algebra",
@@ -3883,7 +3884,7 @@ checksum = "54657d315602cea0b131ca5521a5e2a9cd8ef9264ee1d313244d57211541a78a"
 dependencies = [
  "derive-where",
  "itertools 0.14.0",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rayon",
  "serde",
  "slop-algebra",
@@ -3933,7 +3934,7 @@ dependencies = [
  "http",
  "httparse",
  "log",
- "rand 0.8.7",
+ "rand 0.8.8",
  "sha1",
 ]
 
@@ -4050,7 +4051,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "964a9ea2d4c2da755aeec24e90f929d9b120350671c2d292108a9f0be93b62d2"
 dependencies = [
  "itertools 0.14.0",
- "rand 0.8.7",
+ "rand 0.8.8",
  "slop-air",
  "slop-algebra",
  "slop-basefold",
@@ -4156,7 +4157,7 @@ version = "0.19.0"
 source = "git+https://github.com/alpenlabs/ssz-gen?tag=v0.19.0#8d6b0e2694f43858dd039d36fb744dbb5f85f845"
 dependencies = [
  "hex",
- "rand 0.8.7",
+ "rand 0.8.8",
  "ruint",
 ]
 
@@ -4258,7 +4259,7 @@ dependencies = [
  "hex",
  "musig2",
  "proptest",
- "rand 0.8.7",
+ "rand 0.10.3",
  "rand_core 0.6.4",
  "secp256k1",
  "serde",
@@ -4448,7 +4449,7 @@ dependencies = [
  "hex",
  "k256",
  "proptest",
- "rand 0.8.7",
+ "rand 0.10.3",
  "serde",
  "serde_json",
  "signature",
@@ -4606,7 +4607,7 @@ dependencies = [
  "byteorder",
  "crunchy",
  "lazy_static",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rustc-hex",
 ]
 
@@ -4622,7 +4623,7 @@ dependencies = [
  "crunchy",
  "lazy_static",
  "num-bigint 0.4.8",
- "rand 0.8.7",
+ "rand 0.8.8",
  "rustc-hex",
 ]
 
