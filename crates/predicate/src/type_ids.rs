@@ -48,6 +48,13 @@ pub enum PredicateTypeId {
     /// Verifies SP1-generated Groth16 proofs with program ID and public values.
     /// Supports both SHA-256 and Blake3 hashing for claim data.
     Sp1Groth16 = 20,
+
+    /// SP1 compressed (STARK) proof verification.
+    ///
+    /// The condition is the SP1 program verifying-key digest (`hash_u32`, eight little-endian
+    /// words). Inside the SP1 zkVM the proof is verified as a deferred proof by SP1's recursion,
+    /// so the witness is unused there; elsewhere the witness is the bincode `SP1Proof`.
+    Sp1Compressed = 21,
 }
 
 impl PredicateTypeId {
@@ -72,6 +79,7 @@ impl TryFrom<u8> for PredicateTypeId {
             1 => Ok(PredicateTypeId::AlwaysAccept),
             10 => Ok(PredicateTypeId::Bip340Schnorr),
             20 => Ok(PredicateTypeId::Sp1Groth16),
+            21 => Ok(PredicateTypeId::Sp1Compressed),
             invalid => Err(PredicateError::InvalidPredicateType(invalid)),
         }
     }
@@ -84,6 +92,7 @@ impl fmt::Display for PredicateTypeId {
             PredicateTypeId::AlwaysAccept => write!(f, "AlwaysAccept"),
             PredicateTypeId::Bip340Schnorr => write!(f, "Bip340Schnorr"),
             PredicateTypeId::Sp1Groth16 => write!(f, "Sp1Groth16"),
+            PredicateTypeId::Sp1Compressed => write!(f, "Sp1Compressed"),
         }
     }
 }
@@ -97,6 +106,7 @@ impl FromStr for PredicateTypeId {
             "AlwaysAccept" => Ok(PredicateTypeId::AlwaysAccept),
             "Bip340Schnorr" => Ok(PredicateTypeId::Bip340Schnorr),
             "Sp1Groth16" => Ok(PredicateTypeId::Sp1Groth16),
+            "Sp1Compressed" => Ok(PredicateTypeId::Sp1Compressed),
             unknown => Err(PredicateError::UnknownPredicateTypeName(
                 unknown.to_string(),
             )),
@@ -111,7 +121,7 @@ mod test {
     #[test]
     fn test_roundtrip() {
         // Check that all expected type IDs are canonical
-        let valid_bytes = [0, 1, 10, 20];
+        let valid_bytes = [0, 1, 10, 20, 21];
         for byte in valid_bytes {
             let parsed = PredicateTypeId::try_from(byte).unwrap();
             assert_eq!(parsed.as_u8(), byte);

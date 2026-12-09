@@ -18,6 +18,7 @@ tree_hash_derive.workspace = true
 zkaleido-sp1-groth16-verifier = { workspace = true, features = [
   "serde",
 ], optional = true }
+zkaleido-sp1-compressed-verifier = { workspace = true, optional = true }
 
 arbitrary = { workspace = true, optional = true, features = ["derive"] }
 borsh = { workspace = true, optional = true }
@@ -39,9 +40,11 @@ zkaleido.workspace = true
 
 [features]
 default = ["all-verifiers"]
-all-verifiers = ["schnorr", "sp1-groth16"]
+all-verifiers = ["schnorr", "sp1-groth16", "sp1-compressed"]
 arbitrary = ["dep:arbitrary"]
 borsh = ["dep:borsh", "zkaleido-sp1-groth16-verifier?/borsh"]
 schnorr = ["dep:k256", "dep:signature"]
 serde = ["dep:serde"]
 sp1-groth16 = ["dep:zkaleido-sp1-groth16-verifier"]
+sp1-compressed = ["dep:zkaleido-sp1-compressed-verifier"]
+sp1-compressed-host = ["sp1-compressed", "zkaleido-sp1-compressed-verifier/host"]
