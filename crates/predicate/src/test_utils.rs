@@ -61,6 +61,7 @@ pub(crate) fn predicate_type_id_strategy() -> impl Strategy<Value = PredicateTyp
         Just(PredicateTypeId::AlwaysAccept),
         Just(PredicateTypeId::Bip340Schnorr),
         Just(PredicateTypeId::Sp1Groth16),
+        Just(PredicateTypeId::Sp1Compressed),
     ]
 }
 

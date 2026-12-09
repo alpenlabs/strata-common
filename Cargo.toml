@@ -112,6 +112,8 @@ tracing-opentelemetry = "0.34"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
 zeroize = { version = "1.8.1", features = ["derive"] }
 zkaleido = { git = "https://github.com/alpenlabs/zkaleido", tag = "v0.6.0" }
+# TODO: move to a zkaleido tag once the compressed verifier is released.
+zkaleido-sp1-compressed-verifier = { git = "https://github.com/alpenlabs/zkaleido", branch = "abishek/sp1-compressed-verifier" }
 zkaleido-sp1-groth16-verifier = { git = "https://github.com/alpenlabs/zkaleido", tag = "v0.6.0", default-features = false }
 
 [workspace.lints]
