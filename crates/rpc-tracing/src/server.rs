@@ -75,7 +75,7 @@ where
         mut requests: Batch<'a>,
     ) -> impl Future<Output = Self::BatchResponse> + Send + 'a {
         let remote_context = extract_request_context(requests.extensions());
-        let span = tracing::info_span!(
+        let span = tracing::trace_span!(
             "rpc.server.batch",
             otel.name = "jsonrpc",
             otel.kind = "server",
@@ -118,7 +118,7 @@ fn extract_request_context(extensions: &Extensions) -> Option<RemoteTraceContext
 }
 
 fn server_span(method: &str, remote_context: Option<&RemoteTraceContext>) -> Span {
-    let span = tracing::info_span!(
+    let span = tracing::trace_span!(
         "rpc.server",
         otel.name = %method,
         otel.kind = "server",

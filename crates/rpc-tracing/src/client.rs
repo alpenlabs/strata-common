@@ -129,7 +129,7 @@ where
 }
 
 fn client_span(method: &str) -> Span {
-    tracing::info_span!(
+    tracing::trace_span!(
         "rpc.client",
         otel.name = %method,
         otel.kind = "client",
@@ -139,7 +139,7 @@ fn client_span(method: &str) -> Span {
 }
 
 fn client_batch_span() -> Span {
-    tracing::info_span!(
+    tracing::trace_span!(
         "rpc.client.batch",
         otel.name = "jsonrpc",
         otel.kind = "client",
