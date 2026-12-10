@@ -77,5 +77,9 @@ RPC spans use static tracing names and record the method, span kind, JSON-RPC
 error code, and failure status. Batches create one boundary span because
 jsonrpsee dispatches a batch through one middleware call.
 
+RPC spans are created at `TRACE` level so they stay out of info-level logs.
+`strata-logging` installs the OpenTelemetry layer without a filter, so the
+spans are still exported; only the stdout and file layers apply `RUST_LOG`.
+
 Do not put trace IDs in metric labels. Use the trace backend for individual
 operations and bounded RPC method/status attributes for aggregate metrics.
