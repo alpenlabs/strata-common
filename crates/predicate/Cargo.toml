@@ -25,23 +25,31 @@ k256 = { version = "0.14.0", features = ["schnorr"], optional = true }
 serde = { workspace = true, optional = true }
 signature = { version = "3.0", optional = true }
 
+[target.'cfg(target_os = "zkvm")'.dependencies]
+sha2 = { workspace = true, optional = true }
+
+[target.'cfg(not(target_os = "zkvm"))'.dependencies]
+sp1-verifier = { workspace = true, optional = true, features = ["full"] }
+
 [build-dependencies]
 ssz_codegen.workspace = true
 
 [dev-dependencies]
+sp1-verifier = { workspace = true, features = ["full"] }
 bincode.workspace = true
 k256 = { version = "0.14.0", features = ["getrandom"] }
 proptest.workspace = true
 rand.workspace = true
 serde_json.workspace = true
-sp1-verifier = "6.1.0"
 zkaleido.workspace = true
 
 [features]
 default = ["all-verifiers"]
-all-verifiers = ["schnorr", "sp1-groth16"]
+all-verifiers = ["schnorr", "sp1-groth16", "sp1-compressed"]
 arbitrary = ["dep:arbitrary"]
 borsh = ["dep:borsh", "zkaleido-sp1-groth16-verifier?/borsh"]
 schnorr = ["dep:k256", "dep:signature"]
 serde = ["dep:serde"]
 sp1-groth16 = ["dep:zkaleido-sp1-groth16-verifier"]
+sp1-compressed = ["dep:sha2"]
+sp1-compressed-host = ["sp1-compressed", "dep:sp1-verifier"]
