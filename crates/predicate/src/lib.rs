@@ -73,6 +73,11 @@
 //! - **SP1 Groth16 Verifier** ([`PredicateTypeId::Sp1Groth16`] = 20): Zero-knowledge proof
 //!   verification for SP1-generated Groth16 proofs. *Requires the `sp1-groth16` feature.*
 //!
+//! - **SP1 Compressed Verifier** ([`PredicateTypeId::Sp1Compressed`] = 21): Verification for SP1
+//!   compressed (STARK) proofs. *Requires the `sp1-compressed` feature.* A native build without the
+//!   `sp1-compressed-host` feature returns an unsupported-type error for it. Inside the SP1 zkVM
+//!   verification never returns `Err`: an invalid proof makes the execution unprovable.
+//!
 //! ## Feature Flags
 //!
 //! By default only the verifiers (`all-verifiers`) are enabled; serialization features must be
@@ -85,6 +90,9 @@
 //! ### Verification
 //! - `schnorr`: Enables Schnorr BIP-340 signature verification
 //! - `sp1-groth16`: Enables SP1 Groth16 zero-knowledge proof verification
+//! - `sp1-compressed`: Enables SP1 compressed proof verification inside the SP1 zkVM
+//! - `sp1-compressed-host`: Enables native SP1 compressed proof verification outside the zkVM
+//!   (implies `sp1-compressed`, not part of `all-verifiers`)
 //! - `all-verifiers`: Enables all verification backends (default)
 //!
 //! ### Other

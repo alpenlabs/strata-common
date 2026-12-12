@@ -54,6 +54,9 @@ pub enum PredicateTypeId {
     /// The condition is the SP1 program verifying-key digest (`hash_u32`, eight little-endian
     /// words). Inside the SP1 zkVM the proof is verified as a deferred proof by SP1's recursion,
     /// so the witness is unused there; elsewhere the witness is the bincode `SP1Proof`.
+    ///
+    /// Inside the zkVM verification never returns `Err`: an invalid proof makes the execution
+    /// unprovable.
     Sp1Compressed = 21,
 }
 
