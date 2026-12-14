@@ -1,10 +1,16 @@
 #[cfg(feature = "schnorr")]
 use super::SchnorrVerifier;
+#[cfg(feature = "sp1-compressed")]
+use super::Sp1CompressedVerifier;
 #[cfg(feature = "sp1-groth16")]
 use super::Sp1Groth16Verifier;
 use crate::errors::PredicateError;
 use crate::type_ids::PredicateTypeId;
-#[cfg(any(feature = "schnorr", feature = "sp1-groth16"))]
+#[cfg(any(
+    feature = "schnorr",
+    feature = "sp1-groth16",
+    feature = "sp1-compressed"
+))]
 use crate::verifier::PredicateVerifier;
 
 /// Enum representing all supported verifier types and their implementations.
@@ -24,6 +30,9 @@ pub(crate) enum VerifierType {
     /// SP1 Groth16 zero-knowledge proof verifier.
     #[cfg(feature = "sp1-groth16")]
     Sp1Groth16(Sp1Groth16Verifier),
+    /// SP1 compressed (STARK) proof verifier.
+    #[cfg(feature = "sp1-compressed")]
+    Sp1Compressed(Sp1CompressedVerifier),
 }
 
 impl TryFrom<PredicateTypeId> for VerifierType {
@@ -47,6 +56,16 @@ impl TryFrom<PredicateTypeId> for VerifierType {
                 id: PredicateTypeId::Sp1Groth16,
                 reason: "enable the 'sp1-groth16' feature to verify SP1 Groth16 proofs".to_string(),
             }),
+            #[cfg(feature = "sp1-compressed")]
+            PredicateTypeId::Sp1Compressed => {
+                Ok(VerifierType::Sp1Compressed(Sp1CompressedVerifier))
+            }
+            #[cfg(not(feature = "sp1-compressed"))]
+            PredicateTypeId::Sp1Compressed => Err(PredicateError::UnsupportedPredicateType {
+                id: PredicateTypeId::Sp1Compressed,
+                reason: "enable the 'sp1-compressed' feature to verify SP1 compressed proofs"
+                    .to_string(),
+            }),
         }
     }
 }
@@ -65,6 +84,8 @@ impl VerifierType {
             VerifierType::Schnorr(schnorr) => schnorr.parse_condition(condition).map(|_| ()),
             #[cfg(feature = "sp1-groth16")]
             VerifierType::Sp1Groth16(sp1) => sp1.parse_condition(condition).map(|_| ()),
+            #[cfg(feature = "sp1-compressed")]
+            VerifierType::Sp1Compressed(sp1) => sp1.parse_condition(condition).map(|_| ()),
         }
     }
 
@@ -102,6 +123,8 @@ impl VerifierType {
             VerifierType::Schnorr(schnorr) => schnorr.verify(condition, claim, witness),
             #[cfg(feature = "sp1-groth16")]
             VerifierType::Sp1Groth16(sp1) => sp1.verify(condition, claim, witness),
+            #[cfg(feature = "sp1-compressed")]
+            VerifierType::Sp1Compressed(sp1) => sp1.verify(condition, claim, witness),
         }
     }
 }

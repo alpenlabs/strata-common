@@ -29,8 +29,9 @@ See [serialization.md](serialization.md) for how these fit together.
 - [`crypto`](../crates/crypto) (`strata-crypto`): hashing, Schnorr signatures, even-parity
   keys, MuSig2 key aggregation, and threshold signature configs.
 - [`predicate`](../crates/predicate) (`strata-predicate`): the SPS-predicate-fmt
-  predicate keys and their verifiers. The default `all-verifiers` feature turns on Schnorr
-  and SP1 Groth16.
+  predicate keys and their verifiers. The default `all-verifiers` feature turns on Schnorr,
+  SP1 Groth16, and SP1 compressed proofs. Verifying a compressed proof outside the zkVM also
+  needs `sp1-compressed-host`.
 
 ## L1 protocol formats
 

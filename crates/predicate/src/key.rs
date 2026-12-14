@@ -482,6 +482,27 @@ mod tests {
     }
 
     #[test]
+    #[cfg(not(feature = "sp1-compressed"))]
+    fn test_unsupported_sp1_compressed_gives_helpful_error() {
+        let predkey = PredicateKey::try_new(PredicateTypeId::Sp1Compressed, vec![0u8; 32]).unwrap();
+        let claim = b"test claim";
+        let witness = b"test witness";
+
+        for result in [
+            predkey.verify_claim_witness(claim, witness),
+            predkey.validate_condition(),
+        ] {
+            match result {
+                Err(PredicateError::UnsupportedPredicateType { id, reason }) => {
+                    assert_eq!(id, PredicateTypeId::Sp1Compressed);
+                    assert!(reason.contains("sp1-compressed"));
+                }
+                _ => panic!("Expected UnsupportedPredicateType error, got: {result:?}"),
+            }
+        }
+    }
+
+    #[test]
     #[cfg(not(feature = "sp1-groth16"))]
     fn test_unsupported_sp1_gives_helpful_error() {
         let predkey = PredicateKey::try_new(PredicateTypeId::Sp1Groth16, vec![0u8; 32]).unwrap();

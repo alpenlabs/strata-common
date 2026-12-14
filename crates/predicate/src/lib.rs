@@ -73,6 +73,11 @@
 //! - **SP1 Groth16 Verifier** ([`PredicateTypeId::Sp1Groth16`] = 20): Zero-knowledge proof
 //!   verification for SP1-generated Groth16 proofs. *Requires the `sp1-groth16` feature.*
 //!
+//! - **SP1 Compressed Verifier** ([`PredicateTypeId::Sp1Compressed`] = 21): Verification of SP1
+//!   compressed (STARK) proofs against a program verifying-key digest. Inside an SP1 guest the
+//!   proof is checked by SP1's recursion. *Requires the `sp1-compressed` feature, and
+//!   `sp1-compressed-host` to verify outside the zkVM.*
+//!
 //! ## Feature Flags
 //!
 //! By default only the verifiers (`all-verifiers`) are enabled; serialization features must be
@@ -85,6 +90,9 @@
 //! ### Verification
 //! - `schnorr`: Enables Schnorr BIP-340 signature verification
 //! - `sp1-groth16`: Enables SP1 Groth16 zero-knowledge proof verification
+//! - `sp1-compressed`: Enables SP1 compressed proof verification inside an SP1 guest
+//! - `sp1-compressed-host`: Also verifies SP1 compressed proofs natively outside the zkVM. Not part
+//!   of `all-verifiers`, because it pulls in SP1's STARK verifier
 //! - `all-verifiers`: Enables all verification backends (default)
 //!
 //! ### Other
@@ -133,7 +141,10 @@ use rand as _;
 use serde_json as _;
 #[cfg(all(test, not(feature = "sp1-groth16")))]
 use sp1_verifier as _;
-#[cfg(all(test, not(feature = "sp1-groth16")))]
+#[cfg(all(
+    test,
+    not(any(feature = "sp1-groth16", feature = "sp1-compressed-host"))
+))]
 use zkaleido as _;
 
 #[allow(unreachable_pub, missing_docs, reason = "generated code")]
