@@ -48,6 +48,12 @@ pub enum PredicateTypeId {
     /// Verifies SP1-generated Groth16 proofs with program ID and public values.
     /// Supports both SHA-256 and Blake3 hashing for claim data.
     Sp1Groth16 = 20,
+
+    /// SP1 Groth16 proof verification over BLS12-381.
+    ///
+    /// Same as [`Self::Sp1Groth16`], for the SP1 versions that wrap proofs over BLS12-381
+    /// instead of BN254.
+    Sp1Groth16Bls12381 = 22,
 }
 
 impl PredicateTypeId {
@@ -72,6 +78,7 @@ impl TryFrom<u8> for PredicateTypeId {
             1 => Ok(PredicateTypeId::AlwaysAccept),
             10 => Ok(PredicateTypeId::Bip340Schnorr),
             20 => Ok(PredicateTypeId::Sp1Groth16),
+            22 => Ok(PredicateTypeId::Sp1Groth16Bls12381),
             invalid => Err(PredicateError::InvalidPredicateType(invalid)),
         }
     }
@@ -84,6 +91,7 @@ impl fmt::Display for PredicateTypeId {
             PredicateTypeId::AlwaysAccept => write!(f, "AlwaysAccept"),
             PredicateTypeId::Bip340Schnorr => write!(f, "Bip340Schnorr"),
             PredicateTypeId::Sp1Groth16 => write!(f, "Sp1Groth16"),
+            PredicateTypeId::Sp1Groth16Bls12381 => write!(f, "Sp1Groth16Bls12381"),
         }
     }
 }
@@ -97,6 +105,7 @@ impl FromStr for PredicateTypeId {
             "AlwaysAccept" => Ok(PredicateTypeId::AlwaysAccept),
             "Bip340Schnorr" => Ok(PredicateTypeId::Bip340Schnorr),
             "Sp1Groth16" => Ok(PredicateTypeId::Sp1Groth16),
+            "Sp1Groth16Bls12381" => Ok(PredicateTypeId::Sp1Groth16Bls12381),
             unknown => Err(PredicateError::UnknownPredicateTypeName(
                 unknown.to_string(),
             )),
@@ -111,7 +120,7 @@ mod test {
     #[test]
     fn test_roundtrip() {
         // Check that all expected type IDs are canonical
-        let valid_bytes = [0, 1, 10, 20];
+        let valid_bytes = [0, 1, 10, 20, 22];
         for byte in valid_bytes {
             let parsed = PredicateTypeId::try_from(byte).unwrap();
             assert_eq!(parsed.as_u8(), byte);
