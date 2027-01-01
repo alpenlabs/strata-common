@@ -30,7 +30,7 @@ See [serialization.md](serialization.md) for how these fit together.
   keys, MuSig2 key aggregation, and threshold signature configs.
 - [`predicate`](../crates/predicate) (`strata-predicate`): the SPS-predicate-fmt
   predicate keys and their verifiers. The default `all-verifiers` feature turns on Schnorr
-  and SP1 Groth16.
+  and SP1 Groth16 over both BN254 and BLS12-381.
 
 ## L1 protocol formats
 

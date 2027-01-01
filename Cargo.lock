@@ -2533,6 +2533,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "pairing"
+version = "0.23.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "81fec4625e73cf41ef4bb6846cafa6d44736525f442ba45e407c4a000a13996f"
+dependencies = [
+ "group 0.13.0",
+]
+
+[[package]]
 name = "parking_lot"
 version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4184,6 +4193,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "sp1_bls12_381"
+version = "0.8.0-sp1-6.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b2ad1e32db3c05d37e4385e3e48795f14d687a5797bf2eee0a7753d7eaa9661"
+dependencies = [
+ "cfg-if",
+ "ff 0.13.1",
+ "group 0.13.0",
+ "pairing",
+ "rand_core 0.6.4",
+ "sp1-lib",
+ "subtle",
+]
+
+[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4553,7 +4577,8 @@ dependencies = [
  "thiserror 2.0.21",
  "tree_hash",
  "tree_hash_derive",
- "zkaleido",
+ "zkaleido 0.1.0 (git+https://github.com/alpenlabs/zkaleido?tag=v0.6.0)",
+ "zkaleido-sp1-groth16-bls12-381-verifier",
  "zkaleido-sp1-groth16-verifier",
 ]
 
@@ -5830,6 +5855,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "zkaleido"
+version = "0.1.0"
+source = "git+https://github.com/alpenlabs/zkaleido?rev=6cbcde7#6cbcde7b696ecb52d34ceb75b5b7f1b7d9d1494a"
+dependencies = [
+ "bincode",
+ "borsh",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "zkaleido-sp1-groth16-bls12-381-verifier"
+version = "0.1.0"
+source = "git+https://github.com/alpenlabs/zkaleido?rev=6cbcde7#6cbcde7b696ecb52d34ceb75b5b7f1b7d9d1494a"
+dependencies = [
+ "blake3",
+ "borsh",
+ "hex",
+ "serde",
+ "sha2 0.11.1",
+ "sp1_bls12_381",
+ "thiserror 2.0.21",
+ "zkaleido 0.1.0 (git+https://github.com/alpenlabs/zkaleido?rev=6cbcde7)",
+]
+
+[[package]]
 name = "zkaleido-sp1-groth16-verifier"
 version = "0.1.0"
 source = "git+https://github.com/alpenlabs/zkaleido?tag=v0.6.0#77488007e83fa5b511627b1733be8ea2bd5928b6"
@@ -5841,7 +5892,7 @@ dependencies = [
  "sha2 0.11.1",
  "substrate-bn",
  "thiserror 2.0.21",
- "zkaleido",
+ "zkaleido 0.1.0 (git+https://github.com/alpenlabs/zkaleido?tag=v0.6.0)",
 ]
 
 [[package]]

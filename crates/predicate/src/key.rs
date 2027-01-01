@@ -501,4 +501,26 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    #[cfg(not(feature = "sp1-groth16-bls12-381"))]
+    fn test_unsupported_sp1_bls12_381_gives_helpful_error() {
+        let predkey =
+            PredicateKey::try_new(PredicateTypeId::Sp1Groth16Bls12381, vec![0u8; 32]).unwrap();
+        let claim = b"test claim";
+        let witness = b"test witness";
+
+        for result in [
+            predkey.verify_claim_witness(claim, witness),
+            predkey.validate_condition(),
+        ] {
+            match result {
+                Err(PredicateError::UnsupportedPredicateType { id, reason }) => {
+                    assert_eq!(id, PredicateTypeId::Sp1Groth16Bls12381);
+                    assert!(reason.contains("sp1-groth16-bls12-381"));
+                }
+                _ => panic!("Expected UnsupportedPredicateType error, got: {result:?}"),
+            }
+        }
+    }
 }

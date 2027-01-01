@@ -73,6 +73,9 @@
 //! - **SP1 Groth16 Verifier** ([`PredicateTypeId::Sp1Groth16`] = 20): Zero-knowledge proof
 //!   verification for SP1-generated Groth16 proofs. *Requires the `sp1-groth16` feature.*
 //!
+//! - **SP1 Groth16 BLS12-381 Verifier** ([`PredicateTypeId::Sp1Groth16Bls12381`] = 22): The same
+//!   for SP1 proofs wrapped over BLS12-381. *Requires the `sp1-groth16-bls12-381` feature.*
+//!
 //! ## Feature Flags
 //!
 //! By default only the verifiers (`all-verifiers`) are enabled; serialization features must be
@@ -85,6 +88,7 @@
 //! ### Verification
 //! - `schnorr`: Enables Schnorr BIP-340 signature verification
 //! - `sp1-groth16`: Enables SP1 Groth16 zero-knowledge proof verification
+//! - `sp1-groth16-bls12-381`: Enables verification of SP1 Groth16 proofs over BLS12-381
 //! - `all-verifiers`: Enables all verification backends (default)
 //!
 //! ### Other

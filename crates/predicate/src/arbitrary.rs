@@ -9,6 +9,7 @@ impl<'a> Arbitrary<'a> for PredicateTypeId {
             PredicateTypeId::AlwaysAccept,
             PredicateTypeId::Bip340Schnorr,
             PredicateTypeId::Sp1Groth16,
+            PredicateTypeId::Sp1Groth16Bls12381,
         ];
         Ok(*u.choose(&choices)?)
     }
